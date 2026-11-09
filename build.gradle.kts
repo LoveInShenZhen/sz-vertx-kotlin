@@ -12,16 +12,20 @@ plugins {
 
 allprojects {
     group = "com.github.kklongming"
-    version = "4.0.0-dev"
-
-    System.getProperty("version")?.apply {
-        version = this
-    }
+    version = "5.0.0-dev"
 
     repositories {
         mavenLocal()
 //        maven(url="https://maven.aliyun.com/repository/public/")
         mavenCentral()
     }
+
+    // 统一管理的依赖版本(项目级属性), 子项目里通过
+    //   val slf4jVersion: String by rootProject.extra
+    // 读取即可
+    // 注意: 不能写成普通的 val 局部变量, 那种写法子项目的 build.gradle.kts 访问不到
+    extra["slf4jVersion"] = "2.0.20"
+    extra["jacksonVersion"] = "2.20.1"
+    extra["vertxVersion"] = "5.1.10"
 
 }

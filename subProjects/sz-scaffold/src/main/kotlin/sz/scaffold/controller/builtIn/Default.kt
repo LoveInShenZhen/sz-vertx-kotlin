@@ -1,8 +1,8 @@
 package sz.scaffold.controller.builtIn
 
+import io.vertx.ext.web.RoutingContext
 import sz.scaffold.Application
 import sz.scaffold.annotations.Comment
-import sz.scaffold.aop.interceptors.builtin.api.DevModeOnly
 import sz.scaffold.controller.ApiController
 import sz.scaffold.controller.ContentTypes
 import sz.scaffold.tools.json.toJsonPretty
@@ -14,11 +14,11 @@ import java.net.InetAddress
 //
 
 @Comment("内置默认的控制器内,提供一些关于系统信息的查询功能")
-class Default : ApiController() {
+class Default(httpContext: RoutingContext) : ApiController(httpContext) {
 
-    fun hello(): String {
+    fun hello() {
         this.contentType(ContentTypes.Html)
-        val builtInLinks = if (Application.inProductionMode) "" else """
+        val builtInLinks = """
             <ul>
                 <li><a href="/api/builtin/doc/apiIndex">api 列表</a></li>
                 <li><a href="/api/builtin/doc/pageIndex">非 api 链接列表</a></li>
@@ -29,7 +29,8 @@ class Default : ApiController() {
             </ul>
         """.trimIndent()
 
-        return """
+        this.httpContext.response().write(
+            """
 <html>
 <head>
 <style type="text/css">
@@ -43,11 +44,11 @@ class Default : ApiController() {
 $builtInLinks
 </body>
 </html>""".trimIndent()
+        )
     }
 
     @Comment("返回系统信息")
-    @DevModeOnly
-    fun sysInfo(): String {
+    fun sysInfo() {
         val info = StringBuilder()
 
         info.append("system environment:\n")
@@ -104,20 +105,12 @@ $builtInLinks
 
 
         info.appendLine("-".repeat(64))
-        if (Application.isClustered) {
-            // 集群方式
-            info.appendLine("Vertx: cluster mode [当前为: Vertx 集群模式]")
-            info.appendLine("    Node Id: ${Application.clusterManager?.nodeId}")
-            info.appendLine("    Nodes: ${Application.clusterManager?.nodes?.toList()}")
-        } else {
-            info.appendLine("当前为: Vertx 单机模式")
-        }
 
         info.appendLine("-".repeat(64))
         info.appendLine("application.conf:")
         info.appendLine(Application.config.root().unwrapped().toJsonPretty())
         info.appendLine()
 
-        return info.toString()
+        this.httpContext.response().write(info.toString())
     }
 }

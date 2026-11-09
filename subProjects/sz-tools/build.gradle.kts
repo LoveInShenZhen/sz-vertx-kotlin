@@ -4,7 +4,8 @@ plugins {
     id("maven-publish")
 }
 
-val jacksonVersion = "2.20.1"
+val jacksonVersion: String by rootProject.extra
+val slf4jVersion: String by rootProject.extra
 
 dependencies {
     api(kotlin("reflect"))
@@ -31,7 +32,7 @@ dependencies {
     // https://mvnrepository.com/artifact/org.jodd/jodd-util
     api("org.jodd:jodd-util:6.3.0")
     // https://mvnrepository.com/artifact/org.slf4j/slf4j-api
-    implementation("org.slf4j:slf4j-api:2.0.17")
+    implementation("org.slf4j:slf4j-api:$slf4jVersion")
 
 }
 

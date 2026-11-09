@@ -3,6 +3,7 @@ include("subProjects:sz-log")
 include("subProjects:sz-tools")
 include("subProjects:sz-scaffold")
 include("subProjects:sz-api-doc")
+include("subProjects:sz-route-gen")
 
 pluginManagement {
     repositories {

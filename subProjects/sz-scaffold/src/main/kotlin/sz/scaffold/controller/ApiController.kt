@@ -1,14 +1,7 @@
 package sz.scaffold.controller
 
-import com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException
 import io.vertx.core.buffer.Buffer
 import io.vertx.ext.web.RoutingContext
-import jodd.bean.BeanCopy
-import jodd.exception.ExceptionUtil
-import sz.scaffold.controller.reply.ReplyBase
-import sz.scaffold.tools.BizLogicException
-import sz.scaffold.tools.json.toJsonNode
-import sz.scaffold.tools.json.toObj
 import java.net.URLDecoder
 
 //
@@ -22,22 +15,11 @@ object ContentTypes {
     val JavaScript = "text/javascript; charset=utf-8"
 }
 
-open class ApiController {
+open class ApiController(val httpContext: RoutingContext) {
 
-    private var _context: RoutingContext? = null
-    private var _bodyBuffer: Buffer? = null
-
-    fun setupContext(context: RoutingContext) {
-        _context = context
+    val body: Buffer? by lazy {
+        this.httpContext.body().buffer()
     }
-
-    val httpContext: RoutingContext
-        get() {
-            if (_context == null) {
-                throw RuntimeException("httpContext 没有被初始化")
-            }
-            return _context!!
-        }
 
     fun contentType(contentType: String) {
         httpContext.response().putHeader("Content-Type", contentType)
@@ -67,14 +49,25 @@ open class ApiController {
         }.toMap()
     }
 
-    val body: Buffer
-        get() {
-            if (_bodyBuffer == null) {
-                _bodyBuffer = this.httpContext.body().buffer()
-            }
-            return _bodyBuffer!!
-        }
+    fun queryParams(): Map<String, String> {
+        return httpContext.queryParams().map {
+            Pair<String, String>(it.key, it.value)
+        }.toMap()
+    }
 
+    fun getQueryParamsByName(name: String, defaults: Map<String, String>? = null): String {
+        val param = httpContext.queryParams().get(name)
+        if (param.isNullOrBlank()) {
+            if (defaults != null) {
+                if (defaults.containsKey(name)) {
+                    return defaults[name]!!
+                }
+            }
+
+            throw IllegalArgumentException("缺少参数 $name ")
+        }
+        return param
+    }
 
     fun redirect(newLocation: String) {
         httpContext.response().statusCode = 307
