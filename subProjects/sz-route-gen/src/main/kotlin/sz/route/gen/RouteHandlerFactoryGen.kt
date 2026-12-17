@@ -39,6 +39,9 @@ private val APPLICATION = ClassName("sz.scaffold", "Application")
 /** async 是 CoroutineScope 的扩展函数, 同样用 MemberName 让 kotlinpoet 自动生成 import kotlinx.coroutines.async */
 private val ASYNC = MemberName("kotlinx.coroutines", "async")
 
+/** log 是 sz.scaffold 包里的顶层属性, 用 MemberName 让 kotlinpoet 自动生成 import sz.scaffold.log */
+private val LOG = MemberName("sz.scaffold", "log")
+
 private val ROUTE_HANDLER = HANDLER.parameterizedBy(ROUTING_CONTEXT)
 private const val CTX = "routingContext"
 private const val RSP = "response"
@@ -158,6 +161,7 @@ private fun handlerLambda(route: ApiRoute): CodeBlock {
 
                 // Application.workerScope.async {
                 beginControlFlow("%T.workerScope.%M", APPLICATION, ASYNC)
+                addStatement("%M.debug(%S)", LOG, "RouteHandler: ${route.path}")
                 addStatement("val controller = %T(httpContext = %N)", route.controllerKClass, CTX)
                 add("\n")
 

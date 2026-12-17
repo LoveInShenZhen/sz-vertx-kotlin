@@ -22,7 +22,6 @@ class Default(httpContext: RoutingContext) : ApiController(httpContext) {
             <ul>
                 <li><a href="/api/builtin/doc/apiIndex">api 列表</a></li>
                 <li><a href="/api/builtin/doc/pageIndex">非 api 链接列表</a></li>
-                <li><a href="/api/builtin/sysInfo">系统信息</a></li>
                 <li><a href="/api/builtin/doc/apiDocMarkdown">api 文档的markdown格式</a></li>
                 <li><a href="/api/builtin/doc/apiDocHtml">api 文档的html格式</a></li>
                 <li><a href="/builtinstatic/api_doc_lite.html">api 文档的html格式-Lite</a></li>
@@ -47,70 +46,70 @@ $builtInLinks
         )
     }
 
-    @Comment("返回系统信息")
-    fun sysInfo() {
-        val info = StringBuilder()
-
-        info.append("system environment:\n")
-        info.appendLine("-".repeat(64))
-
-        System.getenv().forEach { k, v ->
-            info.appendLine("  $k : $v")
-        }
-        info.appendLine("-".repeat(64))
-        info.appendLine()
-
-        info.appendLine("system properties:")
-        info.appendLine("-".repeat(64))
-
-        System.getProperties().forEach { k, v ->
-            info.appendLine("  $k : $v")
-        }
-        info.appendLine("-".repeat(64))
-        info.appendLine()
-
-        info.appendLine("Memory Managemen info:")
-
-        val mxBean = ManagementFactory.getMemoryMXBean()
-        val heapUsage = mxBean.heapMemoryUsage
-        info.appendLine("  Heap Memory Usage")
-
-        var initMemorySize = heapUsage.init
-        var maxMemorySize = heapUsage.max
-        var usedMemorySize = heapUsage.used
-
-        info.appendLine("    Init Memory: ${initMemorySize / 1024 / 1024} MB")
-        info.appendLine("    Max Memory:  ${maxMemorySize / 1024 / 1024} MB")
-        info.appendLine("    Used Memory: ${usedMemorySize / 1024 / 1024} MB")
-        info.appendLine()
-
-        val nonHeapUsage = mxBean.nonHeapMemoryUsage
-        info.appendLine("  NonHeap Memory Usage")
-
-        initMemorySize = nonHeapUsage.init
-        maxMemorySize = nonHeapUsage.max
-        usedMemorySize = nonHeapUsage.used
-
-        info.appendLine("    Init Memory: ${initMemorySize / 1024 / 1024} MB")
-        info.appendLine("    Max Memory:  ${maxMemorySize / 1024 / 1024} MB")
-        info.appendLine("    Used Memory: ${usedMemorySize / 1024 / 1024} MB")
-        info.appendLine("-".repeat(64))
-
-        info.appendLine("  HostName: ${InetAddress.getLocalHost().hostName}")
-        info.appendLine("  HostIp: ${InetAddress.getLocalHost().hostAddress}")
-
-        info.appendLine("-".repeat(64))
-        info.appendLine("  Vertx Options:")
-        info.appendLine(Application.vertxOptions.toString())
-
-
-        info.appendLine("-".repeat(64))
-
-        info.appendLine("-".repeat(64))
-        info.appendLine("application.conf:")
-        info.appendLine(Application.config.root().unwrapped().toJsonPretty())
-        info.appendLine()
-
-        this.httpContext.response().write(info.toString())
-    }
+//    @Comment("返回系统信息")
+//    fun sysInfo() {
+//        val info = StringBuilder()
+//
+//        info.append("system environment:\n")
+//        info.appendLine("-".repeat(64))
+//
+//        System.getenv().forEach { k, v ->
+//            info.appendLine("  $k : $v")
+//        }
+//        info.appendLine("-".repeat(64))
+//        info.appendLine()
+//
+//        info.appendLine("system properties:")
+//        info.appendLine("-".repeat(64))
+//
+//        System.getProperties().forEach { k, v ->
+//            info.appendLine("  $k : $v")
+//        }
+//        info.appendLine("-".repeat(64))
+//        info.appendLine()
+//
+//        info.appendLine("Memory Managemen info:")
+//
+//        val mxBean = ManagementFactory.getMemoryMXBean()
+//        val heapUsage = mxBean.heapMemoryUsage
+//        info.appendLine("  Heap Memory Usage")
+//
+//        var initMemorySize = heapUsage.init
+//        var maxMemorySize = heapUsage.max
+//        var usedMemorySize = heapUsage.used
+//
+//        info.appendLine("    Init Memory: ${initMemorySize / 1024 / 1024} MB")
+//        info.appendLine("    Max Memory:  ${maxMemorySize / 1024 / 1024} MB")
+//        info.appendLine("    Used Memory: ${usedMemorySize / 1024 / 1024} MB")
+//        info.appendLine()
+//
+//        val nonHeapUsage = mxBean.nonHeapMemoryUsage
+//        info.appendLine("  NonHeap Memory Usage")
+//
+//        initMemorySize = nonHeapUsage.init
+//        maxMemorySize = nonHeapUsage.max
+//        usedMemorySize = nonHeapUsage.used
+//
+//        info.appendLine("    Init Memory: ${initMemorySize / 1024 / 1024} MB")
+//        info.appendLine("    Max Memory:  ${maxMemorySize / 1024 / 1024} MB")
+//        info.appendLine("    Used Memory: ${usedMemorySize / 1024 / 1024} MB")
+//        info.appendLine("-".repeat(64))
+//
+//        info.appendLine("  HostName: ${InetAddress.getLocalHost().hostName}")
+//        info.appendLine("  HostIp: ${InetAddress.getLocalHost().hostAddress}")
+//
+//        info.appendLine("-".repeat(64))
+//        info.appendLine("  Vertx Options:")
+//        info.appendLine(Application.vertxOptions.toString())
+//
+//
+//        info.appendLine("-".repeat(64))
+//
+//        info.appendLine("-".repeat(64))
+//        info.appendLine("application.conf:")
+//        info.appendLine(Application.config.root().unwrapped().toJsonPretty())
+//        info.appendLine()
+//
+//        this.httpContext.response().write(info.toString())
+//    }
 }

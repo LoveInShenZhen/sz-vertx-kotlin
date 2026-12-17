@@ -3,9 +3,8 @@ plugins {
     id("maven-publish")
 }
 
-val vertxVersion = "5.1.10"
+val vertxVersion: String by rootProject.extra
 val slf4jVersion: String by rootProject.extra
-
 
 dependencies {
     implementation(project(":subProjects:sz-scaffold"))

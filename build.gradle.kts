@@ -25,7 +25,7 @@ allprojects {
     // 读取即可
     // 注意: 不能写成普通的 val 局部变量, 那种写法子项目的 build.gradle.kts 访问不到
     extra["slf4jVersion"] = "2.0.20"
-    extra["jacksonVersion"] = "2.20.1"
-    extra["vertxVersion"] = "5.1.10"
+    extra["jacksonVersion"] = "2.22.4"
+    extra["vertxVersion"] = "5.2.4"
 
 }

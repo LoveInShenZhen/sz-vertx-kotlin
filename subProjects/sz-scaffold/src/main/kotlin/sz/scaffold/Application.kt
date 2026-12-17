@@ -16,6 +16,7 @@ import jodd.io.FileUtil
 import jodd.util.SystemInfo
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import org.slf4j.LoggerFactory
 import sz.scaffold.controller.ApiRoute
 import sz.scaffold.controller.BodyHandlerOptions
@@ -255,8 +256,9 @@ object Application {
         }
     }
 
-    fun createHttpServer(): HttpServer {
-        val httpServerOptions = this.httpServerOptions()
+    fun createHttpServer(options: HttpServerOptions? = null): HttpServer {
+        val httpServerOptions = options ?: this.httpServerOptionsFromAppConfig()
+
         val httpServer = vertx.createHttpServer(httpServerOptions)
 
         httpServer.requestHandler {
@@ -338,7 +340,7 @@ object Application {
         }
     }
 
-    private fun httpServerOptions(): HttpServerOptions {
+    private fun httpServerOptionsFromAppConfig(): HttpServerOptions {
         val httpCfg = config.getConfig("app.httpServer.httpOptions") // 资源文件里的 reference.conf 包含默认配置,所以该configPath必然存在
 
         val cfgMap = httpCfg.root().map { Pair<String, Any>(it.key, it.value.unwrapped()) }.toMap().toMutableMap()
@@ -399,7 +401,8 @@ object Application {
 
     /// CoroutineScope for http server
     val workerScope: CoroutineScope by lazy {
-        CoroutineScope(workerDispatcher)
+//        CoroutineScope(workerDispatcher)
+        CoroutineScope(SupervisorJob() + workerDispatcher)
     }
 
 }

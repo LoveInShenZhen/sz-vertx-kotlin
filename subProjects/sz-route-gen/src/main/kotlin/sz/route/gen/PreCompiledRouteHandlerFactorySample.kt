@@ -5,6 +5,7 @@ import io.vertx.core.http.HttpMethod
 import io.vertx.ext.web.RoutingContext
 import kotlinx.coroutines.async
 import sz.scaffold.Application
+import sz.scaffold.controller.log
 import sz.scaffold.controller.ContentTypes
 import sz.scaffold.controller.IRouteHandlerFactory
 import sz.scaffold.controller.reply.ReplyBase
@@ -26,6 +27,7 @@ class PreCompiledRouteHandlerFactorySample : IRouteHandlerFactory {
             response.putHeader("Content-Type", ContentTypes.Json)
 
             Application.workerScope.async {
+                log.debug("RouteHandler: /hello/api_func_no_params")
                 val controller = SampleController(httpContext = routingContext)
 
                 val reply = controller.api_func_no_params()

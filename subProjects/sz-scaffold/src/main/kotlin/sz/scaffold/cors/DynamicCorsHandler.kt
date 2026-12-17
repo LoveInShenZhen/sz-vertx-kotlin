@@ -6,6 +6,7 @@ import io.vertx.core.http.HttpMethod
 import io.vertx.ext.web.RoutingContext
 import sz.scaffold.Application
 import sz.scaffold.ext.getStringListOrEmpty
+import sz.scaffold.log
 
 //
 // Created by drago on 2026/11/4 周三.
@@ -65,6 +66,7 @@ class DynamicCorsHandler : Handler<RoutingContext> {
     }
 
     override fun handle(ctx: RoutingContext) {
+        log.debug("DynamicCorsHandler handle: ${ctx.request().path()}")
         /// ## 浏览器规则回顾
         //
         //  CORS 分两种请求：

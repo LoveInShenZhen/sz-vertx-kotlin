@@ -13,7 +13,7 @@ plugins {
 }
 
 dependencies {
-    api("org.bouncycastle:bcprov-jdk18on:1.83")
+    api("org.bouncycastle:bcprov-jdk18on:1.87")
 
     // Use the Kotlin test library.
     testImplementation("org.jetbrains.kotlin:kotlin-test")
